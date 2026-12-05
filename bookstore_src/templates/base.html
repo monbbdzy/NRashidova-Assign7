@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Treble Clef</title>
+    <title>nigina's library</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
   </head>
@@ -9,7 +9,7 @@
     <header>
       <div id="leftHeader">
         <a href="{{ url_for('home') }}">
-          <img src="{{ url_for('static', filename='images/misc/treble-clef-logo.jpg') }}" alt="Treble Clef logo">
+          <img src="{{ url_for('static', filename='images/misc/logo.png') }}" alt="logo">
         </a>
       </div>
 
@@ -34,11 +34,14 @@
       </div>
 
       <div id="rightHeader">
+        <!-- This button takes us to the cart -->
         <div id="cartIcon">
-          <a href="#">
+          <a href="{{url_for('cart')}}">
             <img src="{{ url_for('static', filename='images/misc/cart-icon.jpg') }}" alt="shopping cart icon">
           </a>
         </div>
+        
+        <!-- This is the part where we put the count of items in cart -->
         <div id="cartCount">1 item</div>
         <div class="loginButton"><a href="#">login</a></div>
          <div class="loginButton">

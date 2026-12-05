@@ -8,7 +8,7 @@ DATABASE = "bookstore.db"
 
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
-    conn.row_factory = sqlite3.Row  # SQLite normally gives us rows as tuples, where we access values by position (row[2])
+    conn.row_factory = sqlite3.Row  
                                     # The row factory lets us access values by column name instead (row["title"] or {{ row.title }})
     return conn
 
@@ -167,13 +167,6 @@ def add_book():
 @app.errorhandler(Exception)
 def handle_error(e):
     return render_template("error.html", error=e), 500
-
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8080))
-    app.run(host="0.0.0.0", port=port, debug=True)
-    return render_template("error.html", error=e), 500
-
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8080))
