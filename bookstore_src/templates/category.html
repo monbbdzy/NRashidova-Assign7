@@ -47,7 +47,7 @@
                 <p class="bookDetail">by {{ book.author }}</p>
                 <p class="bookDetail">ISBN: {{ book.isbn }}</p>
                 <p class="bookPrice">${{ '%.2f'|format(book.price) }}</p>
-                <form method="POST" action="{{ url_for('add_to_cart') }}"class="addToCartForm>
+                <form method="POST" action="{{ url_for('add_to_cart') }}" class="addToCartForm">
                     <input type="hidden" name="bookId" value="{{ book.bookId }}">
                     <button class="actionButton" type="submit">Add to cart</button>
                 </form>
