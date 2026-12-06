@@ -2,47 +2,81 @@
 
 {% block container %}
 <main>
+    <section id="cartPage">
+        <h1>Your cart</h1>
 
-    <section id="catRight">
-        {% if searchTerm %}
-            <p style="margin:20px;">Search results for "{{ searchTerm }}"</p>
-        {% endif %}
+        {% if cart_items %}
+        <ul id="cartList">
+            {% for item in cart_items %}
+            <li class="cartItem">
 
-        {% if nothingFound %}
-            <p style="color:#dd1d5e; font-weight:bold; margin:20px; font-size:1.2em;">
-                No results found for "{{ searchTerm }}"
-            </p>
-        {% endif %}
+                <!-- cover -->
+                <a href="{{ url_for('book_detail', bookId=item.bookId) }}">
+                    <img
+                        src="{{ url_for('static', filename='images/books/' + item.image) }}"
+                        alt=""
+                    >
+                </a>
 
-        {% for item in cart %}
-        <div class="item">
-            <div>
-                <a href="{{ url_for('book_detail', bookId=book.bookId) }}">
-    <img
-        src="{{ url_for('static', filename='images/books/' + book.image) }}"
-        alt="{{ book.title }}"
-    >
-         </a>
-            </div>
+                <!-- title, author, unit price -->
+                <div class="cartInfo">
+                    <a class="bookTitle" href="{{ url_for('book_detail', bookId=item.bookId) }}">
+                        {{ item.title }}
+                    </a>
+                    <p class="bookDetail">by {{ item.author }}</p>
+                    <p class="bookDetail">${{ '%.2f'|format(item.price) }} each</p>
+                </div>
 
-            <div class="bookDetailBox">
-                <p class="bookTitle">
-    <a href="{{ url_for('book_detail', bookId=book.bookId) }}">
-        {{ book.title }}
-    </a>
-                </p>
-                <p class="bookDetail">by {{ book.author }}</p>
-                <p class="bookDetail">ISBN: {{ book.isbn }}</p>
-                <p class="bookPrice">${{ '%.2f'|format(book.price) }}</p>
+                <!-- quantity: − 2 + -->
+                <div class="qtyControl">
+                    <form method="POST" action="{{ url_for('update_quantity') }}">
+                        <input type="hidden" name="itemId" value="{{ item.itemId }}">
+                        <input type="hidden" name="change" value="-1">
+                        <button
+                            class="qtyButton"
+                            type="submit"
+                            aria-label="Decrease quantity of {{ item.title }}"
+                            {% if item.quantity <= 1 %}disabled{% endif %}
+                        >&minus;</button>
+                    </form>
 
-                <a class="actionButton" href="#">Add to cart</a>
+                    <span class="qtyValue">{{ item.quantity }}</span>
 
-                {% if book.readNow == 1 %}
-                    <a class="actionButton" href="#">Read Now</a>
-                {% endif %}
-            </div>
+                    <form method="POST" action="{{ url_for('update_quantity') }}">
+                        <input type="hidden" name="itemId" value="{{ item.itemId }}">
+                        <input type="hidden" name="change" value="1">
+                        <button
+                            class="qtyButton"
+                            type="submit"
+                            aria-label="Increase quantity of {{ item.title }}"
+                        >+</button>
+                    </form>
+                </div>
+
+                <!-- line total -->
+                <p class="lineTotal">${{ '%.2f'|format(item.lineTotal) }}</p>
+
+                <!-- remove -->
+                <form method="POST" action="{{ url_for('remove_from_cart') }}">
+                    <input type="hidden" name="itemId" value="{{ item.itemId }}">
+                    <button class="removeButton" type="submit">Remove</button>
+                </form>
+
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div id="cartSummary">
+            <span>Total</span>
+            <span id="cartTotal">${{ '%.2f'|format(total) }}</span>
         </div>
-        {% endfor %}
+
+        {% else %}
+        <p id="emptyCart">
+            your cart is empty for now.
+            <a href="{{ url_for('home') }}">Find a book</a>
+        </p>
+        {% endif %}
     </section>
 </main>
 {% endblock %}

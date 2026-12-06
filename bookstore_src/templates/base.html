@@ -42,7 +42,7 @@
         </div>
         
         <!-- This is the part where we put the count of items in cart -->
-        <div id="cartCount">1 item</div>
+        <div id="cartCount">{{ cart_count }} item{{ '' if cart_count == 1 else 's' }}</div>
         <div class="loginButton"><a href="#">login</a></div>
          <div class="loginButton">
         <a href="{{ url_for('add_book') }}">Add Book</a>
@@ -57,7 +57,7 @@
 
     <footer>
       <div id="footerLeft">
-        <p>The Treble Clef</p>
+        <p>nigina's library</p>
         <p>&copy;</p>
         <a href="#">Contact Us</a>
         <a href="#">Directions</a>
@@ -67,5 +67,6 @@
         <a href="#"><img src="{{ url_for('static', filename='images/misc/twitter-icon.jpg') }}" alt="Twitter"></a>
       </div>
     </footer>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
   </body>
 </html>

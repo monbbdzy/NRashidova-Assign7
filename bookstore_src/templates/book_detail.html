@@ -41,7 +41,11 @@
                     ${{ '%.2f'|format(book.price) }}
                 </p>
 
-                <a class="actionButton" href="#">Add to cart</a>
+                
+                <form method="POST" action="{{ url_for('add_to_cart') }}">
+                    <input type="hidden" name="bookId" value="{{ book.bookId }}">
+                    <button class="actionButton" type="submit">Add to cart</button>
+                </form>
 
                 {% if book.readNow == 1 %}
                     <a class="actionButton" href="#">Read Now</a>
